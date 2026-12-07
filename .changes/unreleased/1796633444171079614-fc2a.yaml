@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md` and `.github/copilot-instructions.md` to document the `type(scope): message` past-tense commit format and to list the Claude workflows and the code-review skill'
+time: '2026-12-07T08:50:44.171006955Z'

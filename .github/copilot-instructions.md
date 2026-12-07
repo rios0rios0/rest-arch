@@ -8,8 +8,12 @@
 
 ```
 .github/
+  skills/
+    code-review/SKILL.md      # Repo-tailored PR review skill
   workflows/
     default.yaml              # CI/CD pipeline (delegates to shared pipeline)
+    claude-mention.yaml       # Claude on @-mentions (delegates to shared pipeline)
+    claude-review.yaml        # Claude PR review (delegates to shared pipeline)
 src/
   main/
     java/com/services/
@@ -75,7 +79,7 @@ The `.github/workflows/default.yaml` triggers on pushes and PRs to `main`, on al
 1. Fork the repository and create a feature branch: `git checkout -b feat/my-change`
 2. Build and verify: `mvn clean install`
 3. Run tests: `mvn test`
-4. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, etc.) following the [rios0rios0 Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow)
+4. Commit as `type(scope): message` in simple past tense with a lowercase first word (e.g. `fix(security): stopped Dependency-Check from passing without scanning`), following the [rios0rios0 Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow)
 5. Open a pull request against `main`
 
 ## Coding Conventions

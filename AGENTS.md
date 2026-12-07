@@ -33,7 +33,7 @@ Spring Boot 4.1.1 (Spring Framework 7.0.9), OkHttp 5.x, Apache HttpComponents Cl
 
 ## Conventions
 
-- Conventional Commits (`feat:`, `fix:`, `chore:`) following [rios0rios0 Git Flow](https://github.com/rios0rios0/guide/wiki/Git-Flow).
+- Commit subjects are `type(scope): message` in simple past tense with a lowercase first word (e.g. `chore(deps): updated Java dependencies`), following [rios0rios0 Git Flow](https://github.com/rios0rios0/guide/wiki/Git-Flow).
 - `null` checks use `Objects.isNull` / `Objects.nonNull`.
 - SLF4J logging via `LoggerFactory.getLogger(getClass())`.
 

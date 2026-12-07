@@ -45,9 +45,10 @@
              CVE-2026-47892, CVE-2026-47893, CVE-2026-59282 and CVE-2026-59283, all of which
              affect every 6.2.x including 6.2.19, and none of which has a 6.2-line fix, because
              6.2.20 was never published. Reaching 7.0.9 is why the parent moved to Boot 4. -->
-        <!-- Overrides Spring Boot's 5.3.6 to remediate CVE-2026-54399 and CVE-2026-54428 (httpcore5/-h2);
-             httpclient5 is moved to 5.6.4, the release tested against httpcore5 5.4.3.
-             5.4.3 is the newest stable. Do NOT move to 5.5-beta*/5.5-alpha1 (pre-release). -->
+        <!-- Overrides Spring Boot's managed httpcore5 to remediate CVE-2026-54399 and CVE-2026-54428
+             (httpcore5/-h2), fixed in 5.4.3 and 5.5-beta2. 5.5 is the newest stable and carries both fixes.
+             dependency-check still flags it through NVD's 5.5:alpha1/5.5:beta1 CPE entries: a false positive,
+             suppressed in dependency-check-suppression.xml. Do NOT move to an alpha/beta pre-release. -->
         <httpcore5.version>5.5</httpcore5.version>
         <!-- 5.6.4 remediates CVE-2026-71290 (9.1: HostnameVerificationPolicy#BUILTIN is silently ignored
              by the async client, letting an interceptor present a valid certificate for another domain)
