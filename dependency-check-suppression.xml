@@ -56,4 +56,28 @@
         <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring\-boot\-devtools@.*$</packageUrl>
         <cve>CVE-2022-31691</cve>
     </suppress>
+    <!--
+        CVE-2026-54399 (HTTP/1 header parsing exhausts memory, httpcore5) and CVE-2026-54428
+        (HPACK header list accepted unbounded before the SETTINGS ACK, httpcore5-h2) are fixed in
+        5.4.3 and in 5.5-beta2 (GHSA-hf6x-8p5f-cgmf, GHSA-v3jc-474w-2wm6), so the 5.5 release
+        pinned in pom.xml is not affected.
+
+        The match is a CPE artifact: besides "5.0 up to 5.4.2", NVD lists the two vulnerable
+        pre-releases as apache:httpcomponents_core:5.5:alpha1 and 5.5:beta1. The scanner reads
+        the jar as httpcomponents_core:5.5 with a wildcard update field, which matches both
+        pre-release entries, so the fixed 5.5 release is flagged as if it were 5.5-alpha1.
+
+        The rule is pinned to exactly 5.5: every other version falls outside the NVD entries,
+        so a version bump retires it instead of silently widening it.
+    -->
+    <suppress>
+        <notes><![CDATA[
+            False positive: CVE-2026-54399 and CVE-2026-54428 were fixed in httpcore5 5.4.3 and
+            5.5-beta2. The 5.5 release matches NVD's 5.5:alpha1 and 5.5:beta1 CPE entries only
+            through the wildcard update field.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.apache\.httpcomponents\.core5/httpcore5(\-h2)?@5\.5$</packageUrl>
+        <cve>CVE-2026-54399</cve>
+        <cve>CVE-2026-54428</cve>
+    </suppress>
 </suppressions>
