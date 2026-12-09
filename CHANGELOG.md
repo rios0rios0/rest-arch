@@ -22,6 +22,18 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-09
+
+### Changed
+
+- changed the transitive Java dependencies to their latest versions
+- refreshed `AGENTS.md` and `.github/copilot-instructions.md` to document the `type(scope): message` past-tense commit format and to list the Claude workflows and the code-review skill
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
+### Security
+
+- suppressed CVE-2026-54399 and CVE-2026-54428 against `httpcore5` and `httpcore5-h2` `5.5` as a documented false positive: both were fixed in `5.4.3` and `5.5-beta2`, but NVD lists the vulnerable `5.5-alpha1` and `5.5-beta1` pre-releases under CPEs that `dependency-check` also matches against the `5.5` release; the rule covers exactly `5.5`, so a later version retires it
+
 ## [0.4.8] - 2026-11-16
 
 ### Changed
