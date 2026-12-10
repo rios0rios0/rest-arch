@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'changed the transitive Java dependencies to their latest versions'
+time: '2026-12-10T09:11:09.596342071Z'
