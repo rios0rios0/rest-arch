@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-12-16
+
+### Changed
+
+- changed the Maven dependency `joda-time:joda-time` from `2.15.1` to `2.15.2`
+- changed the transitive Java dependencies to their latest versions
+
 ## [0.4.9] - 2026-12-09
 
 ### Changed

@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'changed the Maven dependency `joda-time:joda-time` from `2.15.1` to `2.15.2`'
-time: '2026-12-13T09:08:52.393458592Z'
