@@ -22,6 +22,17 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+
+### Changed
+
+- changed the Maven dependency `joda-time:joda-time` from `2.15.1` to `2.15.2`
+- changed the transitive Java dependencies to their latest versions
+
 ## [0.4.9] - 2026-12-09
 
 ### Changed
