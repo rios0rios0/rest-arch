@@ -61,7 +61,7 @@ mvn package -DskipTests
 - **Abstract generic service**: `RestService<T extends Serializable>` uses Java generics and reflection to auto-resolve the entity type at construction time. Concrete subclasses annotated with `@Service` inherit typed `getForEntity`, `getForList`, `postForEntity`, and `postForList` methods.
 - **Configuration via `@Value`**: The base URL for the remote REST API is injected through `${app.restservice.base}`, which the consuming application must define; this library's `application.properties` does not set it.
 - **Package-private API**: `RestService`, its constructor, and its `get*`/`post*` methods are package-private (only `verifyMap` is public), so concrete subclasses must live in package `com.services`.
-- **Centralized error handling**: `HttpClientErrorException` is caught in `getRequest`/`postRequest`; 404 errors throw an `ObjectNotFoundException` with a localized message; other errors are logged.
+- **Centralized error handling**: `HttpClientErrorException` is caught in `getRequest`/`postRequest`; 404 errors throw an `ObjectNotFoundException` with a localized message; any other 4xx is logged and the call returns `null`. 5xx errors (`HttpServerErrorException`) are not caught and propagate to the caller.
 - **Internationalization**: Error messages are resolved via `MessageSource` using the current locale (`LocaleContextHolder`).
 - **Date normalisation in query params**: `verifyMap` serialises `Date` values as `yyyy-MM-dd` strings before appending them to query strings.
 
@@ -93,7 +93,7 @@ The `.github/workflows/default.yaml` triggers on pushes and PRs to `main`, on al
 ## Common Tasks
 
 ### Adding a new REST entity service
-1. Create a class in `src/main/java/com/services/` annotated with `@Service`.
+1. In the consuming application (not this library), create a class in package `com.services` annotated with `@Service` — `RestService` and its methods are package-private.
 2. Extend `RestService<YourEntity>` where `YourEntity implements Serializable`.
 3. Use the inherited `getForEntity`, `getForList`, `postForEntity`, `postForList` methods, passing relative URL paths.
 
